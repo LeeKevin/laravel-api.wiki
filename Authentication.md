@@ -19,9 +19,10 @@ To authenticate, a user send a request to the `api/v1/token` endpoint:
 POST https://<URL>/api/v1/token
 ```
 The header of this POST request must contain the following parameter:
-| Header parameter | Value |
-| ------ | ----------- |
-| Authorization   | *Required*. Base 64 encoded string that contains the user email and password. The field must have the format: Authorization: Basic <base64 encoded email:password> |
+
+| Header parameter  | Value |
+| ------------- | ------------- |
+| Authorization  | *Required*. Base 64 encoded string that contains the user email and password. The field must have the format: Authorization: Basic <base64 encoded email:password>  |
 
 For example:
 
