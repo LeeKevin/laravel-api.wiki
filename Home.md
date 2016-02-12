@@ -2,7 +2,7 @@ This project provides a starting point for building Laravel 5.1 RESTful API appl
 
 1. [Installation](Installation)
 2. [Authentication](Authentication)
-3. [Building Entities, Repositories, and Value Objects](Entities)
+3. [Building Entities, Repositories, and Value Objects](Entities,-Repositories,-and-Value-Objects)
 4. [Building API Endpoints](Endpoints)
 5. [Testing & Seeding](Testing)
 
