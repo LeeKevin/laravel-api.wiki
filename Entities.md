@@ -125,4 +125,62 @@ In this example, the `setFirstNameAttribute` function will be called with the va
 
 ### Value Objects <a name="valueobjects"></a>
 
+Value Objects are immutable groupings of attributes that are not based on identity (i.e. an `id`) and are assigned to an Entity.
+
+Value Objects also extend `App\Domain\Object`. For our pre-built `Users` entity, we have a `Name` value object:
+
+```
+namespace App\Domain\ValueObjects;
+
+use App\Domain\Object;
+class Name extends Object
+{
+    protected $firstname;
+    protected $lastname;
+
+    public static function create($firstname, $lastname)
+    {
+        $name = new self();
+        $name->firstname = $firstname;
+        $name->lastname = $lastname;
+
+        return $name;
+    }
+
+    protected function rules() 
+    {
+        return [
+            'firstname' => 'required|alpha_dash',
+            'lastname'  => 'required|alpha_dash',
+        ];
+    }
+}
+
+...
+
+class Users extends Object implements Entity 
+{
+...
+    /*
+     *
+     * @var App\Domain\ValueObjects\Name
+     */
+    protected $name;
+...
+```
+
+Validation, accessors, and mutators work the same on value objects as on entities.
+
+If you are using entities that use the trait `DoctrineEntity`, the entities' embedded value objects will be automatically have their attributes set and validated when one of their attribute names are passed in the `Entity::create` or `Entity::fill` methods:
+```
+$user = \App\Domain\Entities\User::fill([
+    'email' => 'bob@test.com',
+    'password' => 'password',
+    'firstname' => 'Bob',
+    'lastname' => 'Johnson'
+]);
+
+echo $user->name->firstname . " " . $user->name->lastname; //Returns "Bob Johnson"
+```
+
 ### Putting them together <a name="alltogethernow"></a>
