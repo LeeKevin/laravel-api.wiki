@@ -22,7 +22,7 @@ The header of this POST request must contain the following parameter:
 
 | Header  | Value |
 | ------------- | ------------- |
-| Authorization  | *Required*. Base 64 encoded string that contains the user email and password. The field must have the format: Authorization: Basic <base64 encoded email:password>  |
+| Authorization  | *Required*. Base 64 encoded string that contains the user email and password. The field must have the format: Authorization: Basic \<base64 encoded email:password\>  |
 
 For example:
 
